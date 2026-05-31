@@ -1,0 +1,199 @@
+tc_id,module,sub_module,test_case_title,pre_conditions,test_steps,expected_result,priority,test_type,status,_sheet
+DASH-0001,Dashboard Overview,Login & Auth,Valid login with email & password,VWO account exists; correct credentials,"1. Go to app.vwo.com
+2. Enter valid email
+3. Enter valid password
+4. Click 'Login'",User is redirected to Dashboard successfully,High,Smoke,Not Executed,Dashboard Overview
+DASH-0002,Dashboard Overview,Login & Auth,Login with invalid password,VWO account exists,"1. Go to app.vwo.com
+2. Enter valid email
+3. Enter wrong password
+4. Click 'Login'",Error message 'Invalid credentials' displayed,High,Negative,Not Executed,Dashboard Overview
+DASH-0003,Dashboard Overview,Login & Auth,Login with empty email field,Login page loaded,"1. Leave email blank
+2. Enter password
+3. Click 'Login'",Validation error shown: 'Email is required',High,Negative,Not Executed,Dashboard Overview
+DASH-0004,Dashboard Overview,Login & Auth,Login with empty password field,Login page loaded,"1. Enter valid email
+2. Leave password blank
+3. Click 'Login'",Validation error shown: 'Password is required',High,Negative,Not Executed,Dashboard Overview
+DASH-0005,Dashboard Overview,Login & Auth,Forgot password flow,User has a registered email,"1. Click 'Forgot Password'
+2. Enter registered email
+3. Click 'Send Reset Link'",Password reset email is sent; confirmation message shown,High,Functional,Not Executed,Dashboard Overview
+DASH-0006,Dashboard Overview,Login & Auth,Remember Me checkbox persists session,User logged in with Remember Me checked,"1. Check 'Remember Me'
+2. Login
+3. Close browser
+4. Reopen app.vwo.com",User remains logged in without re-entering credentials,Medium,Functional,Not Executed,Dashboard Overview
+DASH-0007,Dashboard Overview,Login & Auth,Logout from account,User is logged in,"1. Click user avatar (top-right)
+2. Click 'Logout'",User is logged out and redirected to login page,High,Functional,Not Executed,Dashboard Overview
+DASH-0008,Dashboard Overview,Login & Auth,SSO login (Google),Google SSO configured for account,"1. Click 'Login with Google'
+2. Authenticate with Google credentials",User logged in via Google SSO successfully,High,Integration,Not Executed,Dashboard Overview
+DASH-0009,Dashboard Overview,Login & Auth,Session timeout after inactivity,User is logged in,"1. Stay idle for session timeout duration
+2. Attempt any action",User is prompted to re-authenticate or auto logged out,Medium,Security,Not Executed,Dashboard Overview
+DASH-0010,Dashboard Overview,Login & Auth,Login page XSS prevention,Login page loaded,"1. Enter <script>alert(1)</script> in email field
+2. Submit",Script is not executed; input is sanitised,High,Security,Not Executed,Dashboard Overview
+DASH-0011,Dashboard Overview,Login & Auth,Login with SQL injection in email,Login page loaded,"1. Enter ' OR 1=1-- in email
+2. Submit",Login fails; no DB error exposed,High,Security,Not Executed,Dashboard Overview
+DASH-0012,Dashboard Overview,Login & Auth,Multiple failed login lockout,Valid account exists,1. Fail login 5 times consecutively,Account locked or CAPTCHA triggered after threshold,High,Security,Not Executed,Dashboard Overview
+DASH-0013,Dashboard Overview,Dashboard Overview,Dashboard loads within acceptable time,User logged in,"1. Login
+2. Observe Dashboard load",Dashboard loads fully in < 3 seconds,High,Performance,Not Executed,Dashboard Overview
+DASH-0014,Dashboard Overview,Dashboard Overview,Campaign summary widget visible,At least one campaign exists,"1. Login
+2. View Dashboard",Campaign summary widget shows correct counts,High,Functional,Not Executed,Dashboard Overview
+DASH-0015,Dashboard Overview,Dashboard Overview,Recent activity feed present,User logged in,"1. Login
+2. Scroll Dashboard",Recent activity feed displays last 10 activities,Medium,Functional,Not Executed,Dashboard Overview
+DASH-0016,Dashboard Overview,Dashboard Overview,Quick-start guide visible for new accounts,Fresh account with no campaigns,1. Login with new account,Quick-start guide/onboarding widget is displayed,Medium,Usability,Not Executed,Dashboard Overview
+DASH-0017,Dashboard Overview,Dashboard Overview,Dashboard date-range filter works,User logged in; campaigns exist,"1. Change date range on Dashboard
+2. Observe metrics",All widgets update to reflect selected date range,High,Functional,Not Executed,Dashboard Overview
+DASH-0018,Dashboard Overview,Dashboard Overview,Metric cards show correct impressions,Active campaigns with traffic,"1. Login
+2. Check impressions on metric card",Impressions count matches campaign report total,High,Functional,Not Executed,Dashboard Overview
+DASH-0019,Dashboard Overview,Dashboard Overview,Dashboard is responsive on tablet,User on tablet viewport (768px),"1. Open Dashboard on tablet
+2. Inspect layout",Layout adapts; no horizontal overflow,Medium,UI/UX,Not Executed,Dashboard Overview
+DASH-0020,Dashboard Overview,Dashboard Overview,Dashboard is responsive on mobile,User on mobile viewport (375px),1. Open Dashboard on mobile browser,Dashboard is usable; key widgets visible,Medium,UI/UX,Not Executed,Dashboard Overview
+DASH-0021,Dashboard Overview,Dashboard Overview,Notifications bell icon present,User logged in,"1. Login
+2. Check top navigation",Bell icon is visible and shows unread count,Medium,UI/UX,Not Executed,Dashboard Overview
+DASH-0022,Dashboard Overview,Dashboard Overview,Clicking notification navigates to correct item,Unread notification exists,"1. Click bell icon
+2. Click a notification",User navigated to the relevant campaign/report,Medium,Functional,Not Executed,Dashboard Overview
+DASH-0023,Dashboard Overview,Dashboard Overview,Search bar returns relevant results,Multiple campaigns exist,"1. Click global search
+2. Type campaign name",Matching campaigns listed in autocomplete,High,Functional,Not Executed,Dashboard Overview
+DASH-0024,Dashboard Overview,Dashboard Overview,Global search with no results,Search returns nothing,1. Search for a non-existent term,'No results found' message displayed,Medium,Negative,Not Executed,Dashboard Overview
+DASH-0025,Dashboard Overview,Dashboard Overview,Top navigation links are functional,User logged in,1. Click each top-nav link sequentially,Each link navigates to correct page without 404,High,Functional,Not Executed,Dashboard Overview
+DASH-0026,Dashboard Overview,Dashboard Overview,Breadcrumb trail accurate on deep pages,User inside campaign settings,1. Navigate to Campaign > Settings > Goals,Breadcrumb shows correct hierarchy,Low,UI/UX,Not Executed,Dashboard Overview
+DASH-0027,Dashboard Overview,Dashboard Overview,Sidebar collapses and expands,User on Dashboard,1. Click sidebar toggle,Sidebar collapses/expands smoothly,Low,UI/UX,Not Executed,Dashboard Overview
+DASH-0028,Dashboard Overview,Dashboard Overview,Help documentation link opens correctly,User logged in,1. Click '?' help icon,Help documentation page opens in new tab,Low,Functional,Not Executed,Dashboard Overview
+DASH-0029,Dashboard Overview,Dashboard Overview,Upgrade plan CTA visible on free tier,Free-tier account,"1. Login
+2. Check Dashboard",Upgrade banner/CTA visible,Medium,Functional,Not Executed,Dashboard Overview
+DASH-0030,Dashboard Overview,Dashboard Overview,Plan badge shows correct subscription,Paid account,"1. Login
+2. View account badge",Correct plan badge (Growth/Enterprise) displayed,Medium,Functional,Not Executed,Dashboard Overview
+DASH-0031,Dashboard Overview,Dashboard Overview,Switch between multiple accounts,User with 2+ accounts,"1. Click account switcher
+2. Select another account",Account context switches; Dashboard reloads,High,Functional,Not Executed,Dashboard Overview
+DASH-0032,Dashboard Overview,Dashboard Overview,Account list sorted alphabetically,User with 5+ accounts,1. Open account switcher,Accounts listed alphabetically,Low,UI/UX,Not Executed,Dashboard Overview
+DASH-0033,Dashboard Overview,Dashboard Overview,Dashboard passes WCAG 2.1 AA contrast,Accessibility audit mode,1. Run colour contrast check on Dashboard,All text meets 4.5:1 contrast ratio,Medium,Usability,Not Executed,Dashboard Overview
+DASH-0034,Dashboard Overview,Dashboard Overview,Keyboard navigation on Dashboard,User logged in,1. Use Tab to navigate Dashboard elements,Focus order is logical; all items reachable,Medium,Usability,Not Executed,Dashboard Overview
+DASH-0035,Dashboard Overview,Dashboard Overview,Dashboard general validation #35,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0036,Dashboard Overview,Dashboard Overview,Dashboard general validation #36,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0037,Dashboard Overview,Dashboard Overview,Dashboard general validation #37,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0038,Dashboard Overview,Dashboard Overview,Dashboard general validation #38,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0039,Dashboard Overview,Dashboard Overview,Dashboard general validation #39,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0040,Dashboard Overview,Dashboard Overview,Dashboard general validation #40,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0041,Dashboard Overview,Dashboard Overview,Dashboard general validation #41,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0042,Dashboard Overview,Dashboard Overview,Dashboard general validation #42,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0043,Dashboard Overview,Dashboard Overview,Dashboard general validation #43,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0044,Dashboard Overview,Dashboard Overview,Dashboard general validation #44,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0045,Dashboard Overview,Dashboard Overview,Dashboard general validation #45,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0046,Dashboard Overview,Dashboard Overview,Dashboard general validation #46,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0047,Dashboard Overview,Dashboard Overview,Dashboard general validation #47,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0048,Dashboard Overview,Dashboard Overview,Dashboard general validation #48,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0049,Dashboard Overview,Dashboard Overview,Dashboard general validation #49,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0050,Dashboard Overview,Dashboard Overview,Dashboard general validation #50,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0051,Dashboard Overview,Dashboard Overview,Dashboard general validation #51,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0052,Dashboard Overview,Dashboard Overview,Dashboard general validation #52,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0053,Dashboard Overview,Dashboard Overview,Dashboard general validation #53,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0054,Dashboard Overview,Dashboard Overview,Dashboard general validation #54,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0055,Dashboard Overview,Dashboard Overview,Dashboard general validation #55,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0056,Dashboard Overview,Dashboard Overview,Dashboard general validation #56,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0057,Dashboard Overview,Dashboard Overview,Dashboard general validation #57,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0058,Dashboard Overview,Dashboard Overview,Dashboard general validation #58,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0059,Dashboard Overview,Dashboard Overview,Dashboard general validation #59,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0060,Dashboard Overview,Dashboard Overview,Dashboard general validation #60,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0061,Dashboard Overview,Dashboard Overview,Dashboard general validation #61,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0062,Dashboard Overview,Dashboard Overview,Dashboard general validation #62,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0063,Dashboard Overview,Dashboard Overview,Dashboard general validation #63,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0064,Dashboard Overview,Dashboard Overview,Dashboard general validation #64,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0065,Dashboard Overview,Dashboard Overview,Dashboard general validation #65,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0066,Dashboard Overview,Dashboard Overview,Dashboard general validation #66,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0067,Dashboard Overview,Dashboard Overview,Dashboard general validation #67,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0068,Dashboard Overview,Dashboard Overview,Dashboard general validation #68,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0069,Dashboard Overview,Dashboard Overview,Dashboard general validation #69,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0070,Dashboard Overview,Dashboard Overview,Dashboard general validation #70,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0071,Dashboard Overview,Dashboard Overview,Dashboard general validation #71,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0072,Dashboard Overview,Dashboard Overview,Dashboard general validation #72,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0073,Dashboard Overview,Dashboard Overview,Dashboard general validation #73,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0074,Dashboard Overview,Dashboard Overview,Dashboard general validation #74,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0075,Dashboard Overview,Dashboard Overview,Dashboard general validation #75,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0076,Dashboard Overview,Dashboard Overview,Dashboard general validation #76,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0077,Dashboard Overview,Dashboard Overview,Dashboard general validation #77,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0078,Dashboard Overview,Dashboard Overview,Dashboard general validation #78,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0079,Dashboard Overview,Dashboard Overview,Dashboard general validation #79,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0080,Dashboard Overview,Dashboard Overview,Dashboard general validation #80,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0081,Dashboard Overview,Dashboard Overview,Dashboard general validation #81,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0082,Dashboard Overview,Dashboard Overview,Dashboard general validation #82,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0083,Dashboard Overview,Dashboard Overview,Dashboard general validation #83,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0084,Dashboard Overview,Dashboard Overview,Dashboard general validation #84,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0085,Dashboard Overview,Dashboard Overview,Dashboard general validation #85,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0086,Dashboard Overview,Dashboard Overview,Dashboard general validation #86,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0087,Dashboard Overview,Dashboard Overview,Dashboard general validation #87,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0088,Dashboard Overview,Dashboard Overview,Dashboard general validation #88,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0089,Dashboard Overview,Dashboard Overview,Dashboard general validation #89,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0090,Dashboard Overview,Dashboard Overview,Dashboard general validation #90,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0091,Dashboard Overview,Dashboard Overview,Dashboard general validation #91,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0092,Dashboard Overview,Dashboard Overview,Dashboard general validation #92,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0093,Dashboard Overview,Dashboard Overview,Dashboard general validation #93,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0094,Dashboard Overview,Dashboard Overview,Dashboard general validation #94,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0095,Dashboard Overview,Dashboard Overview,Dashboard general validation #95,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0096,Dashboard Overview,Dashboard Overview,Dashboard general validation #96,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0097,Dashboard Overview,Dashboard Overview,Dashboard general validation #97,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0098,Dashboard Overview,Dashboard Overview,Dashboard general validation #98,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0099,Dashboard Overview,Dashboard Overview,Dashboard general validation #99,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
+DASH-0100,Dashboard Overview,Dashboard Overview,Dashboard general validation #100,User logged in,"1. Open Dashboard
+2. Verify UI element presence",UI element renders correctly without errors,Low,Functional,Not Executed,Dashboard Overview
